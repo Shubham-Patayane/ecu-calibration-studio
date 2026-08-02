@@ -2,28 +2,27 @@
 
 Desktop-style web UI for ECU calibration and measurement over protocols such as XCP-on-CAN.
 
-> Early UI prototype. Connection is mocked in the browser — no Python backend or real ECU link yet.
+> Early prototype. Session and live signals are **mocked** in the FastAPI backend (`backend/testdata/`) — not a real ECU or A2L/XCP link yet.
 
 ## Stack
 
 | Layer | Choice |
 |-------|--------|
 | UI | React 19 + TypeScript + Vite |
-| Styling | Per-component CSS + shared tokens (deep blue-grey shell) |
-| Backend | Python / FastAPI (session + DAQ mocked; XCP/A2L next) |
+| Styling | Per-component CSS + shared design tokens |
+| Backend | Python / FastAPI (mock session + DAQ; real XCP/A2L next) |
 
 ## Current features
 
-- **Top bar** — brand, live profile/protocol/link chips, Connect / Disconnect
-- **Sidebar** — Setup and Watchlist navigation; minimise to an icon rail, hover 2 s to peek, pin to keep it open (choice is remembered)
-- **Setup** — guided vertical flow (profile → transport → session) with progress hero; select or clear a profile, pick the DAQ poll interval
+- **Top bar** — brand, live profile / protocol / link chips, Connect / Disconnect
+- **Sidebar** — Setup and Watchlist; minimise to an icon rail, hover ~2 s to peek, pin to keep open (choice remembered)
+- **Setup** — vertical guided flow (profile → transport → session) with progress hero; create / import / clear profiles; poll interval for DAQ
+- **Watchlist** — live signal table from the DAQ WebSocket while a session is open
 - **Status bar** — connection state, profile, interface, bitrate, session timer
-- **Watchlist** — live signal table streamed from the backend DAQ WebSocket at the chosen poll interval
-- **Backend link** — Connect / Disconnect call FastAPI; Vite proxies `/api` and `/ws` to `:8000`
+- **API link** — Connect / Disconnect call FastAPI; Vite proxies `/api` and `/ws` to `:8000`
 
-Supported protocol options in the UI: **XCP**, **CCP**, **UDS**, **J1939** on **CAN**.
-
-Profiles are saved/imported as JSON files on disk.
+Protocol options in the UI: **XCP**, **CCP**, **UDS**, **J1939** on **CAN**.  
+ECU profiles are saved and imported as JSON files on disk.
 
 ## Quick start
 
@@ -40,10 +39,11 @@ Open **two** terminals from the repo root:
 | Script | What it does |
 |--------|----------------|
 | `scripts\run_server_dev.cmd` | Creates `.venv` if needed, installs deps, runs FastAPI on `:8000` |
-| `scripts\run_client_dev.cmd` | `npm install` if needed, Vite on `:5173` (proxies `/api` + `/ws`) |
+| `scripts\run_client_dev.cmd` | `npm install` if needed, starts Vite (proxies `/api` + `/ws`) |
 
 - UI: http://localhost:5173  
 - API docs: http://127.0.0.1:8000/docs  
+- Health: http://127.0.0.1:8000/health  
 
 ### Frontend (manual)
 
@@ -76,17 +76,19 @@ See [backend/README.md](backend/README.md) for layout and endpoints.
 
 ```text
 ecu-calibration-studio/
-├── frontend/                 # React app
+├── frontend/                      # React app
 │   └── src/
-│       ├── App.tsx           # Shell + connection state
+│       ├── api/                   # HTTP + DAQ WebSocket client
+│       ├── App.tsx                # Shell + session / poll state
 │       ├── types.ts
-│       ├── styles/           # tokens, base, shared buttons
-│       ├── components/       # TopBar, Sidebar, StatusBar, Panel, icons
-│       ├── features/setup/   # Setup page, hero, profile/protocol/poll defs
-│       └── features/watchlist/
-├── backend/                  # FastAPI + testdata/ (fake ECU fixtures)
-│   └── app/
-├── scripts/                  # run_server_dev.cmd, run_client_dev.cmd
+│       ├── styles/                # tokens, base, shared buttons
+│       ├── components/            # TopBar, Sidebar, StatusBar, Panel, icons
+│       ├── features/setup/        # Setup page, hero, profiles, poll rates
+│       └── features/watchlist/    # Live signal table
+├── backend/                       # FastAPI service
+│   ├── app/                       # routes + services
+│   └── testdata/                  # fake measurement catalogue + simulator
+├── scripts/                       # run_server_dev.cmd, run_client_dev.cmd
 ├── LICENSE
 ├── CONTRIBUTING.md
 └── README.md
@@ -94,12 +96,13 @@ ecu-calibration-studio/
 
 ## Roadmap
 
-1. Profile manager as the first page (create / select ECU profiles)
-2. Persist profiles (JSON) with transport settings owned by each profile
-3. Live Watchlist with fake then real signal stream
-4. ~~Land FastAPI routes (session → measurements → A2L → DAQ)~~
+1. ~~Profile manager (create / select ECU profiles)~~
+2. ~~Persist profiles as JSON with per-profile transport settings~~
+3. ~~Live Watchlist with mocked DAQ stream~~
+4. ~~FastAPI routes (session → measurements → A2L stub → DAQ)~~
 5. ~~Wire frontend Connect + Watchlist to the API~~
 6. Real XCP connector + A2L parse
+7. Calibration / HEX workspace flows
 
 ## Contributing
 
