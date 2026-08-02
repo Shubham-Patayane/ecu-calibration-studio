@@ -1,0 +1,64 @@
+/* Shared action buttons — every feature uses these variants. */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.4rem 1rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: background 0.15s, border-color 0.15s, box-shadow 0.15s;
+}
+
+.btn-go {
+  border-color: var(--ok-400);
+  background: var(--ok-500);
+  color: var(--ok-ink);
+}
+
+.btn-go:hover:not(:disabled) {
+  background: var(--ok-400);
+}
+
+.btn-stop {
+  border-color: var(--stop-400);
+  background: var(--stop-500);
+  color: var(--stop-ink);
+}
+
+.btn-stop:hover:not(:disabled) {
+  background: var(--stop-400);
+}
+
+.btn-busy {
+  border-color: var(--warn-400);
+  background: var(--warn-500);
+  color: var(--warn-ink);
+  cursor: progress;
+}
+
+.btn-ghost {
+  border-color: var(--border-strong);
+  background: transparent;
+  color: var(--text);
+}
+
+.btn-ghost:hover:not(:disabled) {
+  background: var(--surface-3);
+  border-color: var(--accent-t3);
+}
+
+/* Disabled actions go neutral instead of dimming their fill to a muddy tint. */
+.btn:disabled {
+  border-color: var(--border);
+  background: var(--surface-3);
+  color: var(--text-faint);
+  cursor: not-allowed;
+}
+
+.btn-block {
+  width: 100%;
+}

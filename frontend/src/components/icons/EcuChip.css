@@ -1,0 +1,87 @@
+.ecu-chip {
+  display: block;
+  flex-shrink: 0;
+}
+
+.ecu-chip-pins rect {
+  fill: var(--surface-4);
+  stroke: var(--border-strong);
+  stroke-width: 0.7;
+}
+
+.ecu-chip-body {
+  fill: var(--surface-0);
+  stroke: var(--border-strong);
+  stroke-width: 1.2;
+}
+
+.ecu-chip-notch {
+  fill: var(--surface-3);
+  stroke: var(--border-strong);
+  stroke-width: 0.9;
+}
+
+.ecu-chip-die {
+  fill: var(--accent-t1);
+  stroke: var(--accent-t3);
+  stroke-width: 1;
+}
+
+.ecu-chip-pin1 {
+  fill: var(--text-faint);
+}
+
+/* ---- state tones: the die lights up like a powered package ---- */
+
+.ecu-chip.is-ok .ecu-chip-body {
+  stroke: var(--ok-600);
+}
+
+.ecu-chip.is-ok .ecu-chip-die {
+  fill: var(--ok-t2);
+  stroke: var(--ok-400);
+  filter: drop-shadow(0 0 3px var(--ok-glow));
+}
+
+.ecu-chip.is-ok .ecu-chip-pins rect {
+  stroke: var(--ok-600);
+}
+
+.ecu-chip.is-warn .ecu-chip-body {
+  stroke: var(--warn-500);
+}
+
+.ecu-chip.is-warn .ecu-chip-die {
+  fill: var(--warn-t2);
+  stroke: var(--warn-400);
+  animation: ecu-chip-pulse 0.9s ease-in-out infinite;
+}
+
+.ecu-chip.is-warn .ecu-chip-pins rect {
+  stroke: var(--warn-500);
+}
+
+.ecu-chip.is-stop .ecu-chip-body {
+  stroke: var(--stop-600);
+}
+
+.ecu-chip.is-stop .ecu-chip-die {
+  fill: var(--stop-t2);
+  stroke: var(--stop-400);
+}
+
+.ecu-chip.is-stop .ecu-chip-pins rect {
+  stroke: var(--stop-600);
+}
+
+@keyframes ecu-chip-pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ecu-chip.is-warn .ecu-chip-die {
+    animation: none;
+  }
+}

@@ -1,0 +1,92 @@
+.status-bar {
+  display: flex;
+  align-items: center;
+  gap: 1.15rem;
+  height: var(--statusbar-h);
+  flex: 0 0 var(--statusbar-h);
+  margin: 0 0.55rem 0.55rem;
+  padding: 0 0.9rem;
+  font-size: 0.78rem;
+  color: var(--text);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.status-item {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.status-item b {
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--accent-300);
+}
+
+.status-spacer {
+  flex: 1;
+}
+
+.status-muted {
+  color: var(--text-faint);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.2rem 0.7rem;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  color: var(--text-muted);
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--text-faint);
+}
+
+.status-pill.is-connected {
+  border-color: var(--ok-600);
+  background: var(--ok-t1);
+  color: var(--ok-400);
+}
+
+.status-pill.is-connected .status-dot {
+  background: var(--ok-400);
+  box-shadow: 0 0 11px var(--ok-glow);
+}
+
+.status-pill.is-connecting {
+  border-color: var(--warn-500);
+  background: var(--warn-t2);
+  color: var(--warn-400);
+}
+
+.status-pill.is-connecting .status-dot {
+  background: var(--warn-400);
+  animation: status-blink 0.9s ease-in-out infinite;
+}
+
+@keyframes status-blink {
+  50% {
+    opacity: 0.2;
+  }
+}

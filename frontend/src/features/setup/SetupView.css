@@ -1,0 +1,174 @@
+/* ---- page layout: the three setup panels sit side by side ---- */
+
+.setup-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+  gap: 0.9rem;
+  align-items: start;
+  max-width: 78rem;
+}
+
+.setup-hint {
+  margin: 0;
+  padding: 1.4rem 0;
+  font-size: 0.85rem;
+  text-align: center;
+  color: var(--text-faint);
+}
+
+.setup-file {
+  margin: 0.15rem 0 0;
+  font-size: 0.78rem;
+  color: var(--text-faint);
+}
+
+.setup-error {
+  margin: 0.15rem 0 0;
+  font-size: 0.85rem;
+  color: var(--stop-400);
+}
+
+.setup-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+/* ---- first-run empty state ---- */
+
+.setup-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 1rem 0.5rem 0.85rem;
+  text-align: center;
+}
+
+.setup-empty-chip {
+  margin-bottom: 0.5rem;
+}
+
+.setup-empty strong {
+  color: var(--text-strong);
+}
+
+.setup-empty span {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* ---- profile catalog ---- */
+
+.profile-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.profile-card {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  width: 100%;
+  padding: 0.5rem 0.7rem;
+  color: var(--text);
+  text-align: left;
+  background-color: var(--surface-1);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0%, transparent 100%);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  transition: border-color 0.14s, background-color 0.14s;
+}
+
+.profile-card:hover:not(:disabled) {
+  border-color: var(--accent-t3);
+  background-color: var(--surface-3);
+}
+
+.profile-card-dot {
+  flex: 0 0 0.5rem;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--border-strong);
+}
+
+.profile-card-body {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.profile-card-meta {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.profile-card.is-active {
+  border-color: var(--accent-400);
+  background-color: var(--accent-t1);
+}
+
+.profile-card.is-active .profile-card-dot {
+  background: var(--accent-400);
+  box-shadow: 0 0 8px var(--accent-glow);
+}
+
+.profile-card.is-active .profile-card-meta {
+  color: var(--accent-300);
+}
+
+/* ---- session banner ---- */
+
+.session-state {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.7rem;
+  margin-bottom: 0.15rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: var(--surface-1);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+}
+
+.session-dot {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--text-faint);
+}
+
+.session-state.is-connected {
+  color: var(--ok-400);
+  background: var(--ok-t1);
+  border-color: var(--ok-600);
+}
+
+.session-state.is-connected .session-dot {
+  background: var(--ok-400);
+  box-shadow: 0 0 10px var(--ok-glow);
+}
+
+.session-state.is-connecting {
+  color: var(--warn-400);
+  background: var(--warn-t2);
+  border-color: var(--warn-500);
+}
+
+.session-state.is-connecting .session-dot {
+  background: var(--warn-400);
+  animation: session-blink 0.9s ease-in-out infinite;
+}
+
+@keyframes session-blink {
+  50% {
+    opacity: 0.2;
+  }
+}

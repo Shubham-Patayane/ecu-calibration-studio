@@ -1,0 +1,10 @@
+.connect-control {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+/* Nudged down because the package is taller than it is wide. */
+.connect-control-chip {
+  margin-bottom: -0.1rem;
+}
