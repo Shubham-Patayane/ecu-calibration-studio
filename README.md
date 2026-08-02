@@ -1,4 +1,4 @@
-# <img src="assets/logo.svg" alt="" height="32" align="top" /> Calibration Studio
+# <img src="frontend/public/favicon.svg" alt="" height="32" align="top" /> Calibration Studio
 
 Desktop-style web UI for ECU calibration and measurement over protocols such as XCP-on-CAN.
 
@@ -89,7 +89,6 @@ ecu-calibration-studio/
 │   ├── app/                       # routes + services
 │   └── testdata/                  # fake measurement catalogue + simulator
 ├── scripts/                       # run_server_dev.cmd, run_client_dev.cmd
-├── assets/                        # README logo
 ├── LICENSE
 ├── CONTRIBUTING.md
 └── README.md
