@@ -1,0 +1,13 @@
+{
+  "id": "bench-ecu-demo",
+  "label": "BenchECU (test)",
+  "protocol": "xcp",
+  "driver": "virtual",
+  "channel": 0,
+  "canIdMaster": "0x600",
+  "canIdSlave": "0x601",
+  "bitrate": 500000,
+  "seedKey": "none",
+  "savedAs": "bench-ecu-demo.json",
+  "a2lPath": null
+}

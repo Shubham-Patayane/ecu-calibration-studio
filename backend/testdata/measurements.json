@@ -1,0 +1,92 @@
+[
+  {
+    "id": "n_eng",
+    "name": "EngineSpeed",
+    "unit": "rpm",
+    "datatype": "UWORD",
+    "address": "0x80001000",
+    "rate_hz": 50,
+    "decimals": 0
+  },
+  {
+    "id": "tps",
+    "name": "ThrottlePos",
+    "unit": "%",
+    "datatype": "UBYTE",
+    "address": "0x80001010",
+    "rate_hz": 50,
+    "decimals": 1
+  },
+  {
+    "id": "t_cool",
+    "name": "CoolantTemp",
+    "unit": "°C",
+    "datatype": "SBYTE",
+    "address": "0x80001020",
+    "rate_hz": 10,
+    "decimals": 1
+  },
+  {
+    "id": "t_iat",
+    "name": "IntakeAirTemp",
+    "unit": "°C",
+    "datatype": "SBYTE",
+    "address": "0x80001024",
+    "rate_hz": 10,
+    "decimals": 1
+  },
+  {
+    "id": "u_batt",
+    "name": "BatteryVoltage",
+    "unit": "V",
+    "datatype": "UWORD",
+    "address": "0x80001030",
+    "rate_hz": 20,
+    "decimals": 2
+  },
+  {
+    "id": "p_rail",
+    "name": "FuelRailPressure",
+    "unit": "bar",
+    "datatype": "UWORD",
+    "address": "0x80001040",
+    "rate_hz": 50,
+    "decimals": 1
+  },
+  {
+    "id": "lambda",
+    "name": "Lambda",
+    "unit": "—",
+    "datatype": "FLOAT32_IEEE",
+    "address": "0x80001050",
+    "rate_hz": 50,
+    "decimals": 3
+  },
+  {
+    "id": "ign",
+    "name": "IgnitionTiming",
+    "unit": "°BTDC",
+    "datatype": "SBYTE",
+    "address": "0x80001060",
+    "rate_hz": 50,
+    "decimals": 1
+  },
+  {
+    "id": "v_veh",
+    "name": "VehicleSpeed",
+    "unit": "km/h",
+    "datatype": "UWORD",
+    "address": "0x80001070",
+    "rate_hz": 20,
+    "decimals": 1
+  },
+  {
+    "id": "p_map",
+    "name": "MapPressure",
+    "unit": "kPa",
+    "datatype": "UWORD",
+    "address": "0x80001080",
+    "rate_hz": 50,
+    "decimals": 1
+  }
+]

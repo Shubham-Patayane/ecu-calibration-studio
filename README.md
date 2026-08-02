@@ -9,16 +9,17 @@ Desktop-style web UI for ECU calibration and measurement over protocols such as 
 | Layer | Choice |
 |-------|--------|
 | UI | React 19 + TypeScript + Vite |
-| Styling | CSS modules per component + shared theme |
-| Backend (planned) | Python / FastAPI + XCP connector |
+| Styling | Per-component CSS + shared tokens (deep blue-grey shell) |
+| Backend | Python / FastAPI (session + DAQ mocked; XCP/A2L next) |
 
 ## Current features
 
 - **Top bar** — brand, live profile/protocol/link chips, Connect / Disconnect
-- **Sidebar** — Setup and Watchlist navigation
-- **Setup** — create/import ECU profiles (JSON on disk), transport (protocol, CAN driver/channel), session open/close
+- **Sidebar** — Setup and Watchlist navigation; minimise to an icon rail, hover 2 s to peek, pin to keep it open (choice is remembered)
+- **Setup** — guided vertical flow (profile → transport → session) with progress hero; select or clear a profile, pick the DAQ poll interval
 - **Status bar** — connection state, profile, interface, bitrate, session timer
-- **Watchlist** — placeholder page (live signals next)
+- **Watchlist** — live signal table streamed from the backend DAQ WebSocket at the chosen poll interval
+- **Backend link** — Connect / Disconnect call FastAPI; Vite proxies `/api` and `/ws` to `:8000`
 
 Supported protocol options in the UI: **XCP**, **CCP**, **UDS**, **J1939** on **CAN**.
 
@@ -26,13 +27,31 @@ Profiles are saved/imported as JSON files on disk.
 
 ## Quick start
 
+Open **two** terminals from the repo root:
+
+```powershell
+.\scripts\run_server_dev.cmd
+```
+
+```powershell
+.\scripts\run_client_dev.cmd
+```
+
+| Script | What it does |
+|--------|----------------|
+| `scripts\run_server_dev.cmd` | Creates `.venv` if needed, installs deps, runs FastAPI on `:8000` |
+| `scripts\run_client_dev.cmd` | `npm install` if needed, Vite on `:5173` (proxies `/api` + `/ws`) |
+
+- UI: http://localhost:5173  
+- API docs: http://127.0.0.1:8000/docs  
+
+### Frontend (manual)
+
 ```powershell
 cd frontend
 npm install
 npm run dev
 ```
-
-Open the URL Vite prints (usually `http://localhost:5173`).
 
 | Script | Purpose |
 |--------|---------|
@@ -40,6 +59,18 @@ Open the URL Vite prints (usually `http://localhost:5173`).
 | `npm run build` | Type-check + production build |
 | `npm run lint` | Oxlint |
 | `npm run preview` | Preview the production build |
+
+### Backend (manual)
+
+```powershell
+cd backend
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
+```
+
+See [backend/README.md](backend/README.md) for layout and endpoints.
 
 ## Project layout
 
@@ -51,18 +82,24 @@ ecu-calibration-studio/
 │       ├── types.ts
 │       ├── styles/           # tokens, base, shared buttons
 │       ├── components/       # TopBar, Sidebar, StatusBar, Panel, icons
-│       └── features/setup/   # Setup page + profile/protocol defs
+│       ├── features/setup/   # Setup page, hero, profile/protocol/poll defs
+│       └── features/watchlist/
+├── backend/                  # FastAPI + testdata/ (fake ECU fixtures)
+│   └── app/
+├── scripts/                  # run_server_dev.cmd, run_client_dev.cmd
 ├── LICENSE
 ├── CONTRIBUTING.md
 └── README.md
 ```
 
-## Roadmap (UI)
+## Roadmap
 
 1. Profile manager as the first page (create / select ECU profiles)
 2. Persist profiles (JSON) with transport settings owned by each profile
 3. Live Watchlist with fake then real signal stream
-4. Wire Connect to a Python FastAPI + XCP backend
+4. ~~Land FastAPI routes (session → measurements → A2L → DAQ)~~
+5. ~~Wire frontend Connect + Watchlist to the API~~
+6. Real XCP connector + A2L parse
 
 ## Contributing
 

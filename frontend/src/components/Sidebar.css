@@ -1,12 +1,130 @@
+/* The slot holds the space in the layout; the sidebar floats inside it so the
+   hover flyout can overlap the content instead of pushing it sideways. */
+.sidebar-slot {
+  position: relative;
+  flex: 0 0 var(--sidebar-w);
+  transition: flex-basis 0.22s var(--ease-out);
+}
+
+.sidebar-slot.is-collapsed {
+  flex-basis: var(--sidebar-rail-w);
+}
+
 .sidebar {
+  position: absolute;
+  inset: 0;
   display: flex;
   flex-direction: column;
-  width: var(--sidebar-w);
-  flex: 0 0 var(--sidebar-w);
+  overflow: hidden;
   padding: 0.6rem 0.5rem;
-  background: linear-gradient(180deg, var(--surface-2) 0%, var(--surface-1) 100%);
+  background: var(--surface-1);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
+  box-shadow: inset 0 1px 0 var(--card-highlight);
+  transition: width 0.22s var(--ease-out), padding 0.22s var(--ease-out),
+    border-color 0.15s ease, box-shadow 0.22s ease;
+}
+
+.sidebar-slot.is-collapsed .sidebar {
+  padding-left: 0.35rem;
+  padding-right: 0.35rem;
+}
+
+/* Flyout: widen past the rail and lift above the content. */
+.sidebar-slot.is-peeking .sidebar {
+  width: var(--sidebar-w);
+  z-index: 30;
+  border-color: var(--accent-t3);
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px) saturate(1.4);
+  box-shadow: var(--shadow), inset 0 1px 0 var(--card-highlight);
+}
+
+/* Fills top to bottom while the hover timer runs — the "hold here" cue. */
+.sidebar-arm {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--accent-400);
+  box-shadow: 0 0 8px var(--accent-glow);
+  transform: scaleY(0);
+  transform-origin: top;
+  /* Duration comes from the component so it always matches the hover timer. */
+  animation: sidebar-arm 2s linear forwards;
+}
+
+@keyframes sidebar-arm {
+  to {
+    transform: scaleY(1);
+  }
+}
+
+.sidebar-head {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  min-height: 1.5rem;
+  margin-bottom: 0.45rem;
+}
+
+.sidebar-head-label {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.62rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+  color: var(--text-faint);
+}
+
+.sidebar-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 1.5rem;
+  height: 1.5rem;
+  color: var(--text-faint);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  transition: color 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+}
+
+.sidebar-btn:hover {
+  color: var(--text);
+  background: var(--surface-3);
+  border-color: var(--border);
+}
+
+.sidebar-btn svg {
+  width: 0.82rem;
+  height: 0.82rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sidebar-pin {
+  color: var(--accent-300);
+}
+
+.sidebar-pin:hover {
+  color: var(--accent-300);
+  background: var(--accent-t2);
+  border-color: var(--accent-t3);
+}
+
+.sidebar-toggle svg {
+  transition: transform 0.22s var(--ease-out);
+}
+
+.sidebar-slot.is-collapsed .sidebar-toggle svg {
+  transform: rotate(180deg);
 }
 
 .sidebar-nav {
@@ -15,24 +133,27 @@
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 1px;
+  gap: 2px;
   flex: 1;
 }
 
-/* Compact rows, Betaflight density: small type, tight padding. */
+/* Compact rows with a tinted, glowing active state. */
 .nav-link {
   display: flex;
   align-items: center;
   gap: 0.55rem;
   width: 100%;
-  padding: 0.32rem 0.7rem;
+  padding: 0.38rem 0.7rem;
   border: 1px solid transparent;
-  border-radius: 999px;
+  border-radius: var(--radius-sm);
   background: transparent;
-  color: var(--text);
+  color: var(--text-muted);
   font-size: 0.8rem;
+  font-weight: 500;
   text-align: left;
-  transition: background 0.14s, color 0.14s, border-color 0.14s;
+  white-space: nowrap;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease,
+    box-shadow 0.15s ease;
 }
 
 .nav-link svg {
@@ -41,27 +162,67 @@
   flex: 0 0 0.9rem;
   fill: none;
   stroke: currentColor;
-  stroke-width: 1.7;
+  stroke-width: 1.8;
   stroke-linecap: round;
   stroke-linejoin: round;
-  color: var(--text-muted);
 }
 
 .nav-link:hover {
   background: var(--surface-3);
+  color: var(--text);
 }
 
 .nav-link.is-active {
   background: var(--accent-t2);
-  border-color: var(--accent-400);
-  color: var(--text-strong);
+  border-color: var(--accent-t3);
+  color: var(--accent-300);
   font-weight: 600;
-}
-
-.nav-link.is-active svg {
-  color: var(--text-strong);
+  box-shadow: 0 0 16px var(--accent-glow);
 }
 
 .nav-link:focus-visible {
   outline-offset: 1px;
+}
+
+.sidebar-foot {
+  margin: 0.5rem 0 0;
+  font-size: 0.62rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  color: var(--text-faint);
+  opacity: 0.7;
+}
+
+/* ---- rail state: icons only ---- */
+
+.sidebar-slot.is-collapsed:not(.is-peeking) .nav-label,
+.sidebar-slot.is-collapsed:not(.is-peeking) .sidebar-head-label,
+.sidebar-slot.is-collapsed:not(.is-peeking) .sidebar-foot {
+  display: none;
+}
+
+.sidebar-slot.is-collapsed:not(.is-peeking) .sidebar-head {
+  justify-content: center;
+}
+
+.sidebar-slot.is-collapsed:not(.is-peeking) .nav-link {
+  justify-content: center;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar-slot,
+  .sidebar,
+  .sidebar-toggle svg {
+    transition: none;
+  }
+
+  /* No sweep, but still show where the timer is running. */
+  .sidebar-arm {
+    animation: none;
+    transform: scaleY(1);
+  }
 }

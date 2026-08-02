@@ -8,13 +8,18 @@ body,
   height: 100%;
 }
 
+/* Ambient mesh over a vertical gradient — the shell floats on top of it. */
 body {
   margin: 0;
   font-family: var(--sans);
   font-size: 14px;
   line-height: 1.55;
   color: var(--text);
-  background-color: var(--surface-0);
+  background:
+    radial-gradient(1100px 520px at 8% -8%, rgba(87, 148, 242, 0.09), transparent 58%),
+    radial-gradient(800px 420px at 92% 0%, rgba(115, 191, 105, 0.05), transparent 52%),
+    linear-gradient(180deg, #151a24 0%, var(--surface-0) 48%);
+  background-attachment: fixed;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -22,7 +27,8 @@ h1,
 h2,
 h3 {
   margin: 0;
-  font-weight: 500;
+  font-weight: 600;
+  letter-spacing: -0.01em;
   color: var(--text-strong);
 }
 
@@ -37,25 +43,27 @@ select,
 input {
   font: inherit;
   font-family: var(--mono);
-  font-size: 0.85rem;
+  font-size: 0.82rem;
   color: var(--text);
-  background: var(--surface-1);
+  background: var(--surface-3);
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
-  padding: 0.28rem 0.55rem;
-  transition: border-color 0.14s, box-shadow 0.14s;
+  padding: 0.28rem 0.5rem;
+  min-height: 1.75rem;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
 }
 
 select:hover:not(:disabled),
 input:hover:not(:disabled) {
   border-color: var(--border-strong);
+  background: var(--surface-4);
 }
 
 select:focus-visible,
 input:focus-visible {
   outline: none;
-  border-color: var(--accent-500);
-  box-shadow: 0 0 0 3px var(--accent-t2);
+  border-color: var(--accent-400);
+  box-shadow: 0 0 0 2px var(--accent-t3);
 }
 
 button:focus-visible {
@@ -65,7 +73,7 @@ button:focus-visible {
 
 select:disabled,
 input:disabled {
-  opacity: 0.4;
+  opacity: 0.55;
   cursor: not-allowed;
 }
 

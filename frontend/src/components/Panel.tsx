@@ -3,16 +3,30 @@ import "./Panel.css";
 
 type PanelProps = {
   title: string;
+  /** Small glyph shown in the header, tinted with the accent colour. */
+  icon?: ReactNode;
+  /** One-line explainer rendered above the panel body. */
+  hint?: string;
   children: ReactNode;
 };
 
-export function Panel({ title, children }: PanelProps) {
+export function Panel({ title, icon, hint, children }: PanelProps) {
   return (
     <section className="panel">
       <header className="panel-head">
-        <h2>{title}</h2>
+        <h2>
+          {icon && (
+            <span className="panel-icon" aria-hidden>
+              {icon}
+            </span>
+          )}
+          {title}
+        </h2>
       </header>
-      <div className="panel-body">{children}</div>
+      <div className="panel-body">
+        {hint && <p className="panel-hint">{hint}</p>}
+        {children}
+      </div>
     </section>
   );
 }

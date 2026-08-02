@@ -1,0 +1,167 @@
+.watch-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  max-width: 28rem;
+  margin: 2.5rem auto 0;
+  padding: 1.5rem 1rem;
+  text-align: center;
+}
+
+.watch-empty-wave {
+  display: grid;
+  place-items: center;
+  width: 4.2rem;
+  height: 2.4rem;
+  margin-bottom: 0.55rem;
+  color: var(--accent-400);
+  filter: drop-shadow(0 0 10px var(--accent-glow));
+}
+
+.watch-empty-wave svg {
+  width: 100%;
+  height: 100%;
+}
+
+.watch-empty strong {
+  color: var(--text-strong);
+  font-size: 1rem;
+}
+
+.watch-empty span {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  max-width: 22rem;
+}
+
+.watch-empty .btn {
+  margin-top: 0.85rem;
+}
+
+.watch-error {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--stop-400);
+}
+
+.watch-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.15rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-faint);
+}
+
+.watch-meta b {
+  color: var(--text-strong);
+  font-weight: 600;
+}
+
+.watch-meta-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--ok-400);
+}
+
+.watch-live-dot {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: var(--ok-400);
+  box-shadow: 0 0 8px var(--ok-glow);
+  animation: watch-pulse 2s ease-in-out infinite;
+}
+
+@keyframes watch-pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.watch-table-wrap {
+  margin: 0 -0.75rem -0.75rem;
+  overflow-x: auto;
+  border-top: 1px solid var(--border);
+}
+
+.watch-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+}
+
+.watch-table th,
+.watch-table td {
+  padding: 0.4rem 0.85rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.watch-table th {
+  font-size: 0.7rem;
+  font-weight: 650;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-faint);
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.watch-table th.is-num,
+.watch-table td.is-num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.watch-table tbody tr {
+  transition: background-color 0.15s ease;
+}
+
+/* Zebra striping keeps dense rows readable on a bench monitor. */
+.watch-table tbody tr:nth-child(even) {
+  background: rgba(255, 255, 255, 0.018);
+}
+
+.watch-table tbody tr:hover {
+  background: rgba(87, 148, 242, 0.07);
+}
+
+.watch-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.watch-name {
+  font-weight: 500;
+  color: var(--text);
+}
+
+/* Live values read green. */
+.watch-value {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--stat-value);
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.watch-unit {
+  font-size: 0.76rem;
+  color: var(--text-faint);
+}
+
+.watch-rate {
+  font-size: 0.74rem;
+  color: var(--text-faint);
+}
+
+.watch-table tr.is-flash .watch-value {
+  color: var(--text-strong);
+  background: var(--accent-t2);
+  box-shadow: inset 0 0 0 1px var(--accent-t3);
+  border-radius: 4px;
+}

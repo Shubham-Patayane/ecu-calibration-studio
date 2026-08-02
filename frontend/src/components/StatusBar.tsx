@@ -6,12 +6,14 @@ type StatusBarProps = {
   connection: ConnectionState;
   profile: EcuProfile | null;
   uptimeSeconds: number;
+  sessionError?: string | null;
 };
 
 const STATE_LABEL: Record<ConnectionState, string> = {
   disconnected: "Disconnected",
   connecting: "Connecting",
   connected: "Connected",
+  error: "Error",
 };
 
 function formatUptime(seconds: number) {
@@ -20,7 +22,7 @@ function formatUptime(seconds: number) {
   return `${mm}:${ss}`;
 }
 
-export function StatusBar({ connection, profile, uptimeSeconds }: StatusBarProps) {
+export function StatusBar({ connection, profile, uptimeSeconds, sessionError }: StatusBarProps) {
   const connected = connection === "connected";
 
   return (
@@ -50,6 +52,12 @@ export function StatusBar({ connection, profile, uptimeSeconds }: StatusBarProps
       <span className="status-item">
         Session <b className="mono">{connected ? formatUptime(uptimeSeconds) : "--:--"}</b>
       </span>
+
+      {sessionError && (
+        <span className="status-item status-error" title={sessionError}>
+          {sessionError}
+        </span>
+      )}
 
       <span className="status-spacer" />
 

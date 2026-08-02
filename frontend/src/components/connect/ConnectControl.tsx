@@ -12,17 +12,21 @@ const CHIP_TONE: Record<ConnectionState, EcuChipTone> = {
   disconnected: "stop",
   connecting: "warn",
   connected: "ok",
+  error: "stop",
 };
 
 const CHIP_TITLE: Record<ConnectionState, string> = {
   disconnected: "ECU disconnected",
   connecting: "ECU handshaking",
   connected: "ECU connected",
+  error: "ECU connection error",
 };
 
 function actionLabel(connection: ConnectionState) {
   if (connection === "connecting") return "Connecting…";
-  return connection === "connected" ? "Disconnect" : "Connect";
+  if (connection === "connected") return "Disconnect";
+  if (connection === "error") return "Retry";
+  return "Connect";
 }
 
 /** Chip status light beside a labelled Connect / Disconnect button. */

@@ -17,7 +17,7 @@
   min-width: 0;
   overflow-y: auto;
   padding: 1rem 1.15rem 1.2rem;
-  background-color: var(--surface-0);
+  background: rgba(14, 17, 23, 0.55);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
 }
@@ -27,28 +27,45 @@
   flex-direction: column;
   gap: 0.9rem;
   counter-reset: panel;
+  animation: view-in 0.35s var(--ease-out) both;
 }
 
 .panel {
   counter-increment: panel;
 }
 
-/* Full-width accent rule under the page title, like Betaflight's tab heading. */
 .view-head {
-  padding-bottom: 0.5rem;
-  border-bottom: 2px solid var(--accent-500);
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid var(--border);
 }
 
+/* Gradient headline for view titles. */
 .view-head h1 {
-  font-size: 1.55rem;
-  font-weight: 400;
-  letter-spacing: -0.01em;
-  color: var(--text-strong);
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  background: linear-gradient(100deg, var(--text-strong) 0%, var(--accent-400) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .view-head p {
   margin: 0.2rem 0 0;
-  font-size: 0.9rem;
+  font-size: 0.85rem;
   color: var(--text-muted);
   max-width: 48rem;
+}
+
+@keyframes view-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .view {
+    animation: none;
+  }
 }

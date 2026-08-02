@@ -5,50 +5,91 @@
   align-items: center;
   justify-content: center;
   gap: 0.45rem;
-  padding: 0.4rem 1rem;
+  padding: 0.36rem 0.85rem;
+  min-height: 1.9rem;
   border: 1px solid transparent;
-  border-radius: 999px;
+  border-radius: var(--radius-sm);
   font-weight: 600;
-  font-size: 0.9rem;
-  transition: background 0.15s, border-color 0.15s, box-shadow 0.15s;
+  font-size: 0.82rem;
+  transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease,
+    transform 0.1s ease;
+}
+
+.btn:not(:disabled):active {
+  transform: scale(0.98);
+}
+
+/* Primary action on a page or card footer. */
+.btn-lg {
+  padding: 0.5rem 1.1rem;
+  min-height: 2.25rem;
+  font-size: 0.86rem;
 }
 
 .btn-go {
-  border-color: var(--ok-400);
+  border-color: var(--ok-600);
   background: var(--ok-500);
   color: var(--ok-ink);
 }
 
 .btn-go:hover:not(:disabled) {
   background: var(--ok-400);
+  box-shadow: 0 3px 14px var(--ok-glow);
 }
 
 .btn-stop {
-  border-color: var(--stop-400);
+  border-color: var(--stop-600);
   background: var(--stop-500);
   color: var(--stop-ink);
 }
 
 .btn-stop:hover:not(:disabled) {
   background: var(--stop-400);
+  box-shadow: 0 3px 14px var(--stop-t2);
 }
 
 .btn-busy {
-  border-color: var(--warn-400);
-  background: var(--warn-500);
+  border-color: var(--warn-500);
+  background: var(--warn-400);
   color: var(--warn-ink);
   cursor: progress;
 }
 
 .btn-ghost {
-  border-color: var(--border-strong);
-  background: transparent;
+  border-color: var(--border);
+  background: var(--surface-3);
   color: var(--text);
 }
 
 .btn-ghost:hover:not(:disabled) {
-  background: var(--surface-3);
-  border-color: var(--accent-t3);
+  background: var(--surface-4);
+  border-color: var(--border-strong);
+  color: var(--text-strong);
+}
+
+/* Page-level call to action — bigger hit area, accent fill, nudging arrow. */
+.btn-cta {
+  padding: 0.55rem 1.15rem;
+  min-height: 2.35rem;
+  border-color: var(--accent-600);
+  background: var(--accent-500);
+  color: #08131f;
+  font-size: 0.86rem;
+}
+
+.btn-cta:hover:not(:disabled) {
+  background: var(--accent-400);
+  box-shadow: 0 4px 18px var(--accent-glow);
+}
+
+.btn-cta svg {
+  width: 1rem;
+  height: 1rem;
+  transition: transform 0.2s var(--ease-out);
+}
+
+.btn-cta:hover:not(:disabled) svg {
+  transform: translateX(3px);
 }
 
 /* Disabled actions go neutral instead of dimming their fill to a muddy tint. */
@@ -57,8 +98,5 @@
   background: var(--surface-3);
   color: var(--text-faint);
   cursor: not-allowed;
-}
-
-.btn-block {
-  width: 100%;
+  opacity: 0.65;
 }

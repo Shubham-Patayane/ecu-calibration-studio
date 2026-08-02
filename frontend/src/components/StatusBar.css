@@ -8,8 +8,9 @@
   padding: 0 0.9rem;
   font-size: 0.78rem;
   color: var(--text);
-  background: var(--surface-2);
-  border: 1px solid var(--border);
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px) saturate(1.4);
+  border: 1px solid var(--glass-border);
   border-radius: var(--radius);
 }
 
@@ -19,17 +20,18 @@
   gap: 0.4rem;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  font-size: 0.7rem;
-  color: var(--text-muted);
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--text-faint);
 }
 
 .status-item b {
   font-family: var(--mono);
-  font-size: 0.76rem;
+  font-size: 0.74rem;
   font-weight: 600;
   letter-spacing: 0;
   text-transform: none;
-  color: var(--accent-300);
+  color: var(--signal-value);
 }
 
 .status-spacer {
@@ -40,7 +42,7 @@
   color: var(--text-faint);
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  font-size: 0.75rem;
+  font-size: 0.72rem;
 }
 
 .status-pill {
@@ -48,12 +50,14 @@
   align-items: center;
   gap: 0.5rem;
   padding: 0.2rem 0.7rem;
-  font-size: 0.7rem;
+  font-size: 0.68rem;
+  font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  border: 1px solid var(--border-strong);
+  border: 1px solid var(--border);
   border-radius: 999px;
   color: var(--text-muted);
+  background: rgba(143, 155, 176, 0.1);
 }
 
 .status-dot {
@@ -67,11 +71,13 @@
   border-color: var(--ok-600);
   background: var(--ok-t1);
   color: var(--ok-400);
+  box-shadow: 0 0 14px var(--ok-glow);
 }
 
 .status-pill.is-connected .status-dot {
   background: var(--ok-400);
   box-shadow: 0 0 11px var(--ok-glow);
+  animation: status-pulse 2s ease-in-out infinite;
 }
 
 .status-pill.is-connecting {
@@ -85,8 +91,38 @@
   animation: status-blink 0.9s ease-in-out infinite;
 }
 
+.status-pill.is-error {
+  border-color: var(--stop-600);
+  background: var(--stop-t1);
+  color: var(--stop-400);
+}
+
+.status-pill.is-error .status-dot {
+  background: var(--stop-400);
+}
+
+.status-error {
+  max-width: 22rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--stop-400);
+}
+
 @keyframes status-blink {
   50% {
     opacity: 0.2;
+  }
+}
+
+@keyframes status-pulse {
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .status-pill .status-dot {
+    animation: none;
   }
 }
