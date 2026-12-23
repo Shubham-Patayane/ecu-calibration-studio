@@ -51,4 +51,4 @@ Theme colours live in `frontend/src/styles/tokens.css`. Shared base styles and b
 
 ## License
 
-By contributing later, you agree that your contributions are licensed under the same [GNU GPL v3](LICENSE) as the rest of the project.
+By contributing later, you agree that your contributions are licensed under the same [GNU AGPL v3](LICENSE) as the rest of the project.
